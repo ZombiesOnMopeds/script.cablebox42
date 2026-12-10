@@ -3021,10 +3021,6 @@ class TVWindow(xbmcgui.WindowXML):
         if self.extras_waiting():
             opts.append(("measure", _("Look for movie extras")))
         opts += [("sleep", _("Sleep timer")), ("cablebox", _("CableBox menu")), ("off", _("Turn off TV"))]
-        b = self.lineup.schedule(self.ch, ensure=False).block_at(time.time()) if self.ch else None
-        hide = b["t"] if b and b.get("k") == "show" and self.ch.get("type") not in ("extras", "musicvideos", "music")             else None
-        if hide:
-            opts.append(("hide", _("Don't air '%s' on %s") % (hide, self.ch["name"])))
         i = xbmcgui.Dialog().contextmenu([o[1] for o in opts])
         if i < 0:
             return
